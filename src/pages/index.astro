@@ -1,0 +1,51 @@
+---
+import { albums, number, width, height } from '../content/albums';
+import Spine from '../components/journey/Spine.astro';
+import '../styles/shelf.css';
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Journey · Eason’s Archive</title>
+</head>
+<body>
+<header>
+  <a href="/" class="brand"><svg width="30" height="28" viewBox="0 0 30 28" fill="currentColor" aria-hidden="true"><path d="M1 6h5v19H1zm7-4h5v23H8zm7 3 5-2 8 20-5 2z"/></svg>Eason’s Archive</a>
+  <nav><a href="/" aria-current="page">Journey</a><button>Notes</button><button>Collection</button></nav>
+</header>
+<main style={`--ratio:${width/height}`}>
+  <section aria-label="旅途画册">
+    <div class="bar">
+      <h1>Journey <span>旅途画册</span></h1>
+      <div class="tools">
+        <small>{albums.length} VOLUMES</small>
+        <button id="toggle" aria-label="切换目录" aria-pressed="false" title="切换书架与目录">
+          <svg width="20" height="20" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M1 4h3m3 0h12M1 10h3m3 0h12M1 16h3m3 0h12"/>
+            <path d="M2 4v13M6 2v15M10 5v12M13 4l5 13"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="track"><div class="row">
+      {albums.map((album,index)=><Spine {album} {index}/>)}
+    </div></div>
+    <div class="list" hidden>
+      {albums.map((a,i)=><button data-index={i}><small style={`border-color:${a.paper}`}>{number(i)}</small>{a.title} <i>{a.name}</i></button>)}
+    </div>
+    <div class="controls">
+      <button aria-label="上一册"><svg width="20" height="20" stroke="currentColor" fill="none"><path d="M18 10H2l7-7M2 10l7 7"/></svg></button>
+      <output aria-live="polite">选择一本画册</output>
+      <button aria-label="下一册"><svg width="20" height="20" stroke="currentColor" fill="none"><path d="M2 10h16l-7-7m7 7-7 7"/></svg></button>
+    </div>
+  </section>
+</main>
+<footer><small>© Eason’s Archive</small><small>示例书架</small></footer>
+<dialog><p></p><button>返回书架</button></dialog>
+<script>
+  import '../shelf';
+</script>
+</body>
+</html>
