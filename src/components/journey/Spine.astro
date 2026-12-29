@@ -4,9 +4,8 @@ interface Props { album: Album; index: number }
 const {album:a,index} = Astro.props;
 const {w,h,title,name,design:d,paper,ink} = a;
 const x = w/2;
-const tilt = 'tilt' in a ? a.tilt : 0;
 ---
-<button class="spine" style={`width:${100*w/width}%;height:${100*h/height}%;background-color:${paper};--angle:${tilt}deg`}
+<button class="spine" style={`width:${100*w/width}%;height:${100*h/height}%;background-color:${paper}`}
  data-book={index} aria-label={`${number(index)} ${title} ${name}`} aria-pressed="false">
 <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" fill={ink} text-anchor="middle" aria-hidden="true">
   {d==='seal' && <>

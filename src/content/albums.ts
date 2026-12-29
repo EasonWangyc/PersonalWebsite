@@ -1,6 +1,6 @@
 // Sample bindings only. Dimensions use the same units across the shelf.
 export const albums = [
-  { slug:'kyoto', title:'京都', name:'Kyoto', w:65,h:282, paper:'#b33724',ink:'#ffe4b3', design:'seal', tilt:3 },
+  { slug:'kyoto', title:'京都', name:'Kyoto', w:65,h:282, paper:'#b33724',ink:'#ffe4b3', design:'seal' },
   { slug:'osaka', title:'大阪', name:'Osaka', w:41,h:246, paper:'#ef8251',ink:'#321b17', design:'bold' },
   { slug:'nara', title:'奈良', name:'Nara', w:51,h:263, paper:'#efcf9c',ink:'#aa2d18', design:'rings' },
   { slug:'tokyo', title:'东京', name:'Tokyo', w:82,h:334, paper:'#e4482a',ink:'#fff3d6', design:'poster' },

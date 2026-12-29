@@ -1,0 +1,57 @@
+---
+const {id}=Astro.props;
+let seed = 192;
+const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const palette = [
+  ['#97b8c1','#fae6c1','#db4d2a','#35516c','#648599','#abc2be','#192f42'],
+  ['#bc6353','#ffcf89','#ffecb2','#644359','#964f49','#e4875d','#322a40'],
+  ['#091632','#527c93','#f6eaca','#243c5a','#375374','#28415e','#101e34']
+];
+const mountains = [410,930,303];
+const range = (layer:number) => Array.from({length:161},(_,i)=>{
+  const y = 580+layer*59+Math.sin(i/10+layer*3)*25+Math.sin(i/4)*7+random()*8;
+  return i*10+','+y;
+}).join(' ');
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox={id===1?'0 0 1600 1000':'0 0 800 1000'}>
+<defs>
+  <g id="pine"><path d="M-1 0V-50H1V0M0-70L-8-46-4-48-12-35-6-37-16-22-8-25-21-9 0-15 21-9 8-25 16-22 6-37 12-35 4-48 8-46Z"/></g>
+  {palette.map(([sky,haze,sun,rock,hill,water,ink],i)=>i===id && <>
+    <linearGradient id={'sky'+i} x2="0" y2="1">
+      <stop stop-color={sky}/><stop offset="1" stop-color={haze}/>
+    </linearGradient>
+    <linearGradient id={'lake'+i} x2="0" y2="1">
+      <stop stop-color={water}/><stop offset="1" stop-color={rock}/>
+    </linearGradient>
+    <symbol id={'print'+i} viewBox={i===1?'0 0 1600 1000':'0 0 800 1000'} preserveAspectRatio="xMidYMid slice">
+      <rect width="1600" height="700" fill={`url(#sky${i})`}/>
+      {i===2 && Array.from({length:160},()=> <circle cx={random()*800} cy={random()*480} r={random()*1.8+.4} fill="#fff8e9" opacity={.35+random()*.65}/>)}
+      <circle cx={[560,400,584][i]} cy={[340,452,209][i]} r={[126,100,51][i]} fill={sun}/>
+      {i!==2 && Array.from({length:15},()=> <ellipse cx={random()*1450} cy={240+random()*280} rx={50+random()*240} ry={random()*8} fill={haze} opacity=".43"/>)}
+      <g transform={`translate(${mountains[i]} ${i===1?303:348})`}>
+        <path d="M-730 315Q-212 210-52 0L-25 3-10-3 8 1 46-2Q237 221 715 315Z" fill={rock}/>
+        <path d="M-52 0L-25 3-10-3 8 1 46-2Q120 80 219 137L115 93 140 116 83 81 135 154 39 64 47 93 7 42-6 106-15 57-65 133-47 72-166 180-90 88-168 132-122 86-207 129Q-115 76-52 0" fill={i===2?'#98becf':'#fff2d7'}/>
+        {Array.from({length:37},(_,j)=>{
+          const k=(j-18)*8;
+          return <path d={`M${k*.51} ${Math.abs(k)*.32+26}l${k*1.34} ${120+random()*100} -${random()*20} -19Z`} fill={j<14?haze:ink} opacity=".15"/>
+        })}
+      </g>
+      {[hill,ink].map((color,j)=><polygon points={`0,720 ${range(j)} 1600,720`} fill={color}/>)}
+      <rect y="680" width="1600" height="320" fill={`url(#lake${i})`}/>
+      {Array.from({length:195},(_,j)=><rect x={j%3===0?[540,385,568][i]-random()*90:random()*1600} y={682+random()*316} width={random()*125+6} height={random()*3+.6} fill={j%3===0?sun:j%2?ink:haze} opacity={random()*.62}/>)}
+      <g transform={`translate(${i===1?1190:470} 795)`} fill={ink}>
+        <path d="M-67-7Q-5 0 61-7L49 3H-51Z M-4-6V-89H-1V-6Z"/>
+        <path d="M-8-83Q-48-26-43-14H-8Z" fill={i===2?'#baced8':'#ffeecc'}/>
+      </g>
+      <g fill={ink}>
+        <path d="M0 735Q130 876 412 1000H0ZM1600 700Q1370 932 1200 1000H1600Z"/>
+        {Array.from({length:54},(_,j)=>{
+          const x=random()*332;
+          return <use href="#pine" transform={`translate(${j%2?x:1600-x} ${770+x*.7}) scale(${(1-x/400)*(1+random()*4)})`}/>
+        })}
+      </g>
+    </symbol>
+  </>)}
+</defs>
+<use href={'#print'+id} width={id===1?1600:800} height="1000"/>
+</svg>

@@ -1,3 +1,7 @@
+import {pullBook} from './reader';
+import {albums} from './content/albums';
+const sampleIndex=albums.findIndex(a=>a.slug==='fuji');
+const sample=document.querySelector<HTMLButtonElement>('#sample')!;
 const books = Array.from(document.querySelectorAll<HTMLButtonElement>('.spine'));
 const entries = Array.from(document.querySelectorAll<HTMLButtonElement>('.list button'));
 const track = document.querySelector<HTMLElement>('.track')!;
@@ -7,6 +11,8 @@ const output = document.querySelector('output')!;
 const dialog = document.querySelector('dialog')!;
 let current = -1;
 function show(i:number) {
+  output.hidden=i<0||i===sampleIndex;
+  sample.hidden=!output.hidden;
   output.value = i < 0 ? '选择一本画册' : books[i].getAttribute('aria-label')!.replace(' ', '   /   ');
 }
 function select(i:number, scroll = true) {
@@ -25,27 +31,38 @@ function changeView(directory:boolean) {
   if (!directory) select(current);
 }
 toggle.onclick=()=>changeView(list.hidden);
+document.querySelector('#reader')!.addEventListener('close',()=>select(-1,false));
+function activate(i:number){
+  select(i,i!==sampleIndex);
+  if(i===sampleIndex) pullBook(books[i]);
+}
+sample.onclick=()=>{
+  if(!list.hidden) changeView(false);
+  select(sampleIndex);
+  activate(sampleIndex);
+};
 books.forEach((el,i)=>{
   el.onpointerenter=e=>{if(e.pointerType==='mouse') show(i)};
   el.onpointerleave=()=>show(current);
   el.onfocus=()=>{if(el.matches(':focus-visible')) show(i)};
   el.onblur=()=>show(current);
-  el.onclick=()=>select(i);
+  el.onclick=()=>activate(i);
   entries[i].onclick=()=>{
     changeView(false);
     select(i);
     el.focus({preventScroll:true});
+    if(i===sampleIndex) activate(i);
   };
 });
 function step(delta:number) {
   const next=current<0 ? (delta>0?0:books.length-1) : (current+delta+books.length)%books.length;
   select(next);
 }
-document.querySelectorAll<HTMLButtonElement>('.controls button').forEach((el,i)=>{
+document.querySelectorAll<HTMLButtonElement>('.controls button:not(#sample)').forEach((el,i)=>{
   el.onclick=()=>step(i?1:-1);
 });
 document.addEventListener('keydown',e=>{
-  if(dialog.open || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey) return;
   if(e.key==='Escape'){
     if(list.hidden) select(-1);
     else {changeView(false); toggle.focus()}
