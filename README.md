@@ -2,11 +2,11 @@
 
 把去过的城市装订成书，把学过的技术整理成可检索的笔记，把喜欢的电影和音乐留在自己的收藏室里。
 
-**当前阶段：P0.2 本地样书。** 首页暂用 Eason’s Archive 展示 16 册示例装帧。点击第 07 册「富士」或「试读」抽书，点封面翻开。左右滑动、鼠标横拖、按钮和方向键均可翻页。点图查看整幅，再点可切换缩放。Esc 逐层返回，也可点「放回书架」。其余 15 册仅展示装帧。示例城市与原创插画不代表真实旅行记录。Notes 与 Collection 仅有筹备提示。开发约定见 [AGENTS.md](AGENTS.md)。
+**当前阶段：Journey 样书与 Notes 本地预览。** 首页暂用 Eason’s Archive 展示 16 册示例装帧。点击第 07 册「富士」或「试读」抽书，点封面翻开。左右滑动、鼠标横拖、按钮和方向键均可翻页。点图查看整幅，再点可切换缩放。Esc 逐层返回，也可点「放回书架」。其余 15 册仅展示装帧。示例城市与原创插画不代表真实旅行记录。Notes 可在本地翻阅四本分类笔记，Collection 暂未开放。开发约定见 [AGENTS.md](AGENTS.md)。
 
 本地使用 Node.js 22.16 和 npm。首次运行 `npm ci`，之后用 `npm run dev` 启动开发预览。`npm run check` 生成 Astro 类型并检查 TypeScript 文件，`npm run build` 构建静态页面，`npm run preview` 预览构建结果。为兼容该 Node 版本，暂将 Astro 间接依赖 unifont 固定为 0.7.4。
 
-示例数据见 [albums.ts](src/content/albums.ts)，装帧见 [Spine.astro](src/components/journey/Spine.astro)。[样书](src/components/journey/Reader.astro) 以 CSS 3D 和 Web Animations API 翻动双面书页，无需 WebGL。三幅 SVG 由 Astro 在构建时独立生成，浏览时按需加载。以下为整体规划。
+示例数据见 [albums.ts](src/content/albums.ts)，装帧见 [Spine.astro](src/components/journey/Spine.astro)。[样书](src/components/journey/Reader.astro) 以 CSS 3D 和 Web Animations API 翻动双面书页，无需 WebGL。[富士样书](src/content/fuji.ts) 的九幅原创 SVG 按需加载，排成六组共十二页。以下为整体规划。
 
 ## 一、打开网站的第一眼
 
@@ -54,6 +54,12 @@
 
 ### 画册内部
 
+单页 3:4，左右展开 3:2。桌面版《富士》依次展示图文竖幅、双竖幅、左竖右双横、横幅通栏、超宽全景、方形留白。竖屏逐页阅读，跨页合并为完整图片。每幅图独立放大，内页保持原始构图。
+
+[自动排版](src/content/layout.ts) 读取校正方向后的宽高比。小于 0.9 为竖幅，0.9～1.1 为方形，超过 1.1 且小于 1.4 为普通横幅，1.4～1.9 为跨页，更宽则用全景。排版保持清单顺序，相邻竖幅可成对，一竖后接两张非全景横幅可混排。单独一张配文字页。运行 `npm run test:layout` 验证。
+
+清单每张图的 `layout` 默认为 `auto`。可指定 `portrait`、`square`、`landscape`、`spread` 或 `panorama`。指定 `pair` 会和下一张组对，`mixed` 会与后两张混排，组内后续照片须为 `auto`。自动模式不分析画面主体，若书沟压到主体可改为 `landscape`。
+
 第一本样书选一座有代表性的城市。建议按 **封面 → 城市扉页 → 跨页主图 → 街景组图 → 人物或局部细节 → 夜景 → 旅行后记 → 封底** 编排。照片主次、横竖比例和留白随内容变化。跨页避开主体落在书沟，手机为关键跨页保留整图查看入口。
 
 一座城市可按多次旅行分章节。以后可增加地图、时间线、旅行统计，以及银河、流星雨、街头等跨城市专题。专题复用已有照片引用，不需要重复存储。
@@ -88,12 +94,12 @@ pages:
 
 ## 四、Notes · 从 LearningNotes 到可搜索的技术笔记
 
-沿用桌面同级目录 `../LearningNotes/` 的 Markdown 写作方式。以 README 索引和原目录为依据，保留 Languages、CS、Tools、AI 四类，面向软件开发与日常速查。前期清点为 52 个 Markdown 文件、6 个 Notebook，后续以实际仓库为准。
+在同级目录 `../LearningNotes/` 继续写作，可用环境变量 `LEARNING_NOTES_DIR` 指定其他源目录。网站只读访问。当前收录 52 篇 Markdown 和 4 份非空 Notebook。FastAPI.ipynb、TensorFlow.ipynb 为空，已保留对应的 Markdown。
 
-- 首页按主题分组，展示最近更新。文章页左侧目录树、中间正文、右侧章节导航。手机将两侧收起。
-- 保留表格、代码高亮与复制、KaTeX 公式、Mermaid、相对链接、HTML 图片及图注。支持全文搜索、上一篇与下一篇、明暗模式。
-- 构建时只导入公开清单中的笔记和依赖资源，重写站内链接。未公开目标显示为普通文本。Notebook 仅展示经检查的静态输出。
-- 第一批选一篇图文笔记和一篇含公式或流程图的笔记验证，再扩大范围。用户继续在原仓库写作，无需维护第二份网页稿。
+- 运行 `npm run dev` 后打开 [Notes](http://localhost:4321/notes/)。点选 Languages、CS、Tools 或 AI 笔记本，翻开后切换学习笔记和技术文章。左右方向键翻目录，Esc 合上。阅读页返回时保留目录页码。Ctrl / Cmd + K 搜索标题、章节、正文和代码，方向键和 Enter 选择结果。
+- [本地清单](src/notes/sources.json) 指定每篇笔记的源路径、稳定标识和可用配图。修改已收录的文件后刷新页面。新增笔记或图片需审核后加入清单。开发服务只供本机使用，生产构建不导出 LearningNotes 正文、配图及其搜索记录。
+- Notebook 仅读取 Markdown 和代码单元，不运行代码或导入输出。阅读页支持表格、Shiki 代码高亮和复制、KaTeX 公式与本地笔记的 Mermaid 图。站内笔记链接按清单映射，49 张本地配图按需转换为 WebP。未收录的外部图片退回文字，原始 HTML 不直接执行。
+- 技术文章使用同一阅读器。将 Markdown 放在 `src/content/articles/`，在[文章配置](src/notes/catalog.ts)的 `articles` 数组登记，例如 `{slug:'example',title:'示例标题',group:'AI',topic:'推理',file:'example.md',date:'2026-01-01',published:false}`。正文从二级标题开始，日期可省略。仅明确设置 `published:true` 的文章进入生产构建和索引。清单控制网页输出，Git 提交前仍需检查草稿文件。
 
 ## 五、Collection · 私人影音收藏室
 
@@ -132,4 +138,23 @@ pages:
 | P1.2 收藏 | 海报墙、专辑架、短评、平台外链 | 无播放权限或缺图时仍可浏览 |
 | P2 扩展 | 地图、时间线、年度回顾、可选官方播放器 | 以实际内容和使用反馈安排 |
 
-**下一步**：根据样书试读反馈调整翻页与归架效果。P0.3 的真实照片、首座城市、正式站名与域名待定。
+**下一步**：用指定的真实照片试排第一册，再确定封面、页序、装帧和公开范围。正式站名与域名待定。
+
+## 八、P0.3 摄影目录与本地试排
+
+推荐按地点建一级目录，保留原文件名。同一地点多次拍摄可按日期分子目录。以下仅为命名示例。
+
+```text
+摄影作品/
+  南京/
+    2026-03-12/DSC_0001.jpg
+    2026-06-02/DSC_0001.jpg
+  2026-04-01 苏州/街景.jpg
+  2026-05-01/杭州/湖面.jpg
+  待整理.jpg
+```
+
+1. 在项目根目录运行 `npm run photos:scan -- "摄影作品根目录"`。脚本只查目录和文件名，不从 GPS 猜测地点。首个非纯日期的文件夹名作为候选地点，可去掉 `2026-04-01 ` 或 `20260401_` 这样的日期前缀。相同名字合并，根目录散片和纯日期目录留空待确认。年份、分类名和多城市行程请人工核对。
+2. 默认清单为 `$HOME\.personalwebsite\photos.json`，只在本机使用。扫描不会覆盖已有清单，可在照片目录参数后追加新的清单路径，须放在项目和原片目录之外。保留 `root` 和相对路径 `file`，修改画册 `title` 即可改地点。跨城时把照片条目移到对应画册的 `photos` 数组，画册 `slug` 保持唯一且稳定。数组顺序决定画册和照片顺序。
+3. 默认全不选。只为获准预览的条目设 `"include": true`，填写 `alt` 描述。第一张入选照片暂作封面。运行 `npm run photos:dev`，自定义清单则用 `npm run photos:dev -- "清单路径"`。根据终端地址打开本机预览，默认端口 4322。清单改动后重新启动。
+4. 支持 JPEG、PNG、WebP、TIFF 和 AVIF 静态图片，RAW/NEF 请先导出成片。脚本按方向生成最长边 1600 和 3200 像素的 WebP，不放大小图，检查输出元数据。预览缓存位于终端显示的系统临时目录，退出后可能保留。普通 `npm run dev` 和 `npm run build` 仍使用插画样书，不会发布本地照片。运行 `npm run test:photos` 检查导入逻辑。

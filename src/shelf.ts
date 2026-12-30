@@ -1,7 +1,6 @@
 import {pullBook} from './reader';
-import {albums} from './content/albums';
-const sampleIndex=albums.findIndex(a=>a.slug==='fuji');
 const sample=document.querySelector<HTMLButtonElement>('#sample')!;
+const sampleIndex=Number(sample.dataset.index);
 const books = Array.from(document.querySelectorAll<HTMLButtonElement>('.spine'));
 const entries = Array.from(document.querySelectorAll<HTMLButtonElement>('.list button'));
 const track = document.querySelector<HTMLElement>('.track')!;
@@ -33,8 +32,9 @@ function changeView(directory:boolean) {
 toggle.onclick=()=>changeView(list.hidden);
 document.querySelector('#reader')!.addEventListener('close',()=>select(-1,false));
 function activate(i:number){
-  select(i,i!==sampleIndex);
-  if(i===sampleIndex) pullBook(books[i]);
+  const readable=i===sampleIndex||!!books[i].dataset.photo;
+  select(i,!readable);
+  if(readable) pullBook(books[i]);
 }
 sample.onclick=()=>{
   if(!list.hidden) changeView(false);
@@ -51,7 +51,7 @@ books.forEach((el,i)=>{
     changeView(false);
     select(i);
     el.focus({preventScroll:true});
-    if(i===sampleIndex) activate(i);
+    if(i===sampleIndex||books[i].dataset.photo) activate(i);
   };
 });
 function step(delta:number) {
@@ -76,10 +76,8 @@ document.addEventListener('keydown',e=>{
     group[current].focus({preventScroll:true});
   }
 });
-document.querySelectorAll<HTMLButtonElement>('nav button').forEach((el,i)=>{
-  el.onclick=()=>{
-    dialog.querySelector('p')!.textContent=i?'Collection · 影音收藏筹备中':'Notes · 学习笔记筹备中';
-    dialog.showModal();
-  };
-});
+document.querySelector<HTMLButtonElement>('nav button')!.onclick=()=>{
+  dialog.querySelector('p')!.textContent='Collection · 影音收藏筹备中';
+  dialog.showModal();
+};
 dialog.querySelector('button')!.onclick=()=>dialog.close();

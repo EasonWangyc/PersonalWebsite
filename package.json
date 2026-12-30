@@ -1,16 +1,38 @@
 {
   "name": "personal-website",
   "private": true,
-  "overrides": { "unifont": "0.7.4" },
+  "overrides": {
+    "unifont": "0.7.4"
+  },
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "photos:scan": "node scripts/photos.mjs scan",
+    "photos:dev": "node scripts/photos.mjs dev",
+    "test:photos": "node --test scripts/photos.test.mjs",
+    "test:layout": "node --experimental-strip-types --test scripts/layout.test.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro sync && tsc --noEmit"
   },
   "dependencies": {
     "astro": "^5.18.2",
-    "typescript": "^5.9.3"
+    "hast-util-to-text": "4.0.5",
+    "katex": "0.16.47",
+    "mermaid": "11.17.2",
+    "rehype-katex": "7.0.1",
+    "rehype-stringify": "10.0.1",
+    "remark-gfm": "4.0.1",
+    "remark-math": "6.0.0",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "sharp": "0.34.5",
+    "shiki": "3.23.0",
+    "typescript": "^5.9.3",
+    "unified": "11.0.5",
+    "unist-util-visit": "5.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8"
   }
 }

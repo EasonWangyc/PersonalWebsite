@@ -1,0 +1,447 @@
+{
+  "docs": [
+    {
+      "file": "Languages/C/notes.md",
+      "slug": "c",
+      "title": "C 语言",
+      "group": "Languages",
+      "topic": "C"
+    },
+    {
+      "file": "Languages/Cpp/notes.md",
+      "slug": "cpp-containers",
+      "title": "C++",
+      "group": "Languages",
+      "topic": "C++"
+    },
+    {
+      "file": "Languages/Python/FastAPI.md",
+      "slug": "fastapi",
+      "title": "FastAPI",
+      "group": "Languages",
+      "topic": "Python"
+    },
+    {
+      "file": "Languages/Python/notes.md",
+      "slug": "python",
+      "title": "Python · 面向对象",
+      "group": "Languages",
+      "topic": "Python"
+    },
+    {
+      "file": "Languages/Python/Numpy&Matplotlib&Pandas.ipynb",
+      "slug": "numpy-lab",
+      "title": "NumPy、Matplotlib 与 Pandas · Notebook",
+      "group": "Languages",
+      "topic": "Python"
+    },
+    {
+      "file": "Languages/Python/Numpy&Matplotlib&Pandas.md",
+      "slug": "numpy",
+      "title": "NumPy、Matplotlib 与 Pandas",
+      "group": "Languages",
+      "topic": "Python"
+    },
+    {
+      "file": "Languages/Python/Pytorch.ipynb",
+      "slug": "pytorch-lab",
+      "title": "PyTorch · Notebook",
+      "group": "Languages",
+      "topic": "Python"
+    },
+    {
+      "file": "Languages/Python/Scikit_learn.ipynb",
+      "slug": "sklearn-lab",
+      "title": "Scikit-Learn · Notebook",
+      "group": "Languages",
+      "topic": "Python"
+    },
+    {
+      "file": "Languages/Python/Scikit_learn.md",
+      "slug": "sklearn",
+      "title": "Scikit-Learn",
+      "group": "Languages",
+      "topic": "Python"
+    },
+    {
+      "file": "Languages/Python/TensorFlow.md",
+      "slug": "tensorflow",
+      "title": "TensorFlow",
+      "group": "Languages",
+      "topic": "Python"
+    },
+    {
+      "file": "CS/DS/notes.md",
+      "slug": "arrays",
+      "title": "数据结构与算法",
+      "group": "CS",
+      "topic": "DS"
+    },
+    {
+      "file": "CS/OS/notes.md",
+      "slug": "processes",
+      "title": "操作系统",
+      "group": "CS",
+      "topic": "OS"
+    },
+    {
+      "file": "Tools/CMake/notes.md",
+      "slug": "gcc",
+      "title": "CMake 与 GCC",
+      "group": "Tools",
+      "topic": "CMake"
+    },
+    {
+      "file": "Tools/Conda/notes.md",
+      "slug": "conda",
+      "title": "Conda",
+      "group": "Tools",
+      "topic": "Conda"
+    },
+    {
+      "file": "Tools/Docker/notes.md",
+      "slug": "docker",
+      "title": "Docker 容器化",
+      "group": "Tools",
+      "topic": "Docker"
+    },
+    {
+      "file": "Tools/Git/notes.md",
+      "slug": "git",
+      "title": "Git",
+      "group": "Tools",
+      "topic": "Git"
+    },
+    {
+      "file": "Tools/Linux/notes.md",
+      "slug": "linux",
+      "title": "Linux",
+      "group": "Tools",
+      "topic": "Linux"
+    },
+    {
+      "file": "Tools/Shell/notes.md",
+      "slug": "shell",
+      "title": "Shell 脚本与命令行",
+      "group": "Tools",
+      "topic": "Shell"
+    },
+    {
+      "file": "Tools/SSH/notes.md",
+      "slug": "ssh",
+      "title": "SSH 与内网穿透",
+      "group": "Tools",
+      "topic": "SSH"
+    },
+    {
+      "file": "Tools/UV/notes.md",
+      "slug": "uv",
+      "title": "uv",
+      "group": "Tools",
+      "topic": "UV"
+    },
+    {
+      "file": "AI/Infra/notes.md",
+      "slug": "infra",
+      "title": "AI Infra 学习地图",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/LLM/notes.md",
+      "slug": "llm",
+      "title": "大语言模型学习索引",
+      "group": "AI",
+      "topic": "LLM"
+    },
+    {
+      "file": "AI/Foundations/DL/notes.md",
+      "slug": "deep-learning",
+      "title": "深度学习",
+      "group": "AI",
+      "topic": "Foundations"
+    },
+    {
+      "file": "AI/Foundations/ML/notes.md",
+      "slug": "machine-learning",
+      "title": "机器学习",
+      "group": "AI",
+      "topic": "Foundations"
+    },
+    {
+      "file": "AI/Foundations/RL/notes.md",
+      "slug": "reinforcement-learning",
+      "title": "强化学习",
+      "group": "AI",
+      "topic": "Foundations"
+    },
+    {
+      "file": "AI/Frameworks/PyTorch/notes.md",
+      "slug": "pytorch",
+      "title": "PyTorch 框架",
+      "group": "AI",
+      "topic": "Frameworks"
+    },
+    {
+      "file": "AI/Infra/01-Architecture/notes.md",
+      "slug": "architecture",
+      "title": "体系结构与性能模型",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/03-Kernel-Practice/notes.md",
+      "slug": "kernel",
+      "title": "Kernel 实战",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/04-Compiler/notes.md",
+      "slug": "operator-fusion",
+      "title": "torch.compile 与算子融合",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/06-Quantization/notes.md",
+      "slug": "quantization",
+      "title": "量化与压缩",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/08-LLM-Inference-System/frontier.md",
+      "slug": "inference-frontier",
+      "title": "LLM 推理前沿",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/08-LLM-Inference-System/notes.md",
+      "slug": "inference-system",
+      "title": "LLM 推理系统",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/09-Distributed/notes.md",
+      "slug": "distributed",
+      "title": "分布式训练",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/10-Performance/notes.md",
+      "slug": "performance",
+      "title": "性能分析",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/10-Performance/nsight-compute.md",
+      "slug": "nsight-compute",
+      "title": "Nsight Compute",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/10-Performance/nsight-systems.md",
+      "slug": "nsight-systems",
+      "title": "Nsight Systems",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/LLM/Applications/notes.md",
+      "slug": "llm-applications",
+      "title": "大语言模型应用",
+      "group": "AI",
+      "topic": "LLM"
+    },
+    {
+      "file": "AI/LLM/Basics/notes.md",
+      "slug": "llm-basics",
+      "title": "大语言模型基础",
+      "group": "AI",
+      "topic": "LLM"
+    },
+    {
+      "file": "AI/LLM/Inference/notes.md",
+      "slug": "llm-inference",
+      "title": "大语言模型推理与 KV Cache",
+      "group": "AI",
+      "topic": "LLM"
+    },
+    {
+      "file": "AI/LLM/Training/notes.md",
+      "slug": "llm-training",
+      "title": "大语言模型训练",
+      "group": "AI",
+      "topic": "LLM"
+    },
+    {
+      "file": "AI/Multimodal/VLA/notes.md",
+      "slug": "vla",
+      "title": "VLA",
+      "group": "AI",
+      "topic": "Multimodal"
+    },
+    {
+      "file": "AI/Multimodal/VLM/notes.md",
+      "slug": "vlm",
+      "title": "VLM",
+      "group": "AI",
+      "topic": "Multimodal"
+    },
+    {
+      "file": "AI/Infra/02-GPU-Programming/CUDA/notes.md",
+      "slug": "cuda",
+      "title": "CUDA",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/02-GPU-Programming/CUDA/notes_AI.md",
+      "slug": "cuda-parallel",
+      "title": "CUDA 并行计算",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/02-GPU-Programming/Triton/notes.md",
+      "slug": "triton",
+      "title": "Triton GPU Kernel 编程",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/02-GPU-Programming/Triton/research-sources.md",
+      "slug": "triton-sources",
+      "title": "Triton 一手来源摘录",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/05-Model-Format/ONNX/notes.md",
+      "slug": "onnx",
+      "title": "ONNX",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/07-Inference-Engines/TensorRT/notes.md",
+      "slug": "tensorrt",
+      "title": "TensorRT 推理引擎",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/07-Inference-Engines/TensorRT-LLM/notes.md",
+      "slug": "tensorrt-llm",
+      "title": "TensorRT-LLM",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/07-Inference-Engines/vLLM/notes.ipynb",
+      "slug": "vllm-lab",
+      "title": "vLLM · Notebook",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/Infra/07-Inference-Engines/vLLM/notes.md",
+      "slug": "vllm",
+      "title": "vLLM",
+      "group": "AI",
+      "topic": "Infra"
+    },
+    {
+      "file": "AI/LLM/Applications/Agent/agents-md-best-practices-ARCHITECTURE.prompt.md",
+      "slug": "agent-architecture",
+      "title": "Agent 文档体系架构",
+      "group": "AI",
+      "topic": "LLM"
+    },
+    {
+      "file": "AI/LLM/Applications/Agent/agents-md-best-practices.prompt.md",
+      "slug": "agents-md",
+      "title": "AGENTS.md 编写最佳实践",
+      "group": "AI",
+      "topic": "LLM"
+    },
+    {
+      "file": "AI/LLM/Applications/Agent/ai-coding-agent-refactor-replica.md",
+      "slug": "coding-agent",
+      "title": "AI Coding 与 Agent 评测",
+      "group": "AI",
+      "topic": "LLM"
+    },
+    {
+      "file": "AI/LLM/Applications/Agent/notes.md",
+      "slug": "agent",
+      "title": "AI Agent 工具体系",
+      "group": "AI",
+      "topic": "LLM"
+    },
+    {
+      "file": "AI/LLM/Applications/Agent/team-ai-coding-governance.md",
+      "slug": "team-ai",
+      "title": "AI Coding 团队工程治理",
+      "group": "AI",
+      "topic": "LLM"
+    }
+  ],
+  "assets": [
+    "Tools/Git/resources/1.png",
+    "Tools/Git/resources/2.png",
+    "Tools/Git/resources/3.png",
+    "Tools/Git/resources/4.png",
+    "AI/Frameworks/PyTorch/resources/DAG.png",
+    "AI/LLM/resources/Sentence window retrieval.png",
+    "AI/LLM/resources/MCP.png",
+    "AI/LLM/resources/Transformer.png",
+    "AI/LLM/resources/Tokenizer.png",
+    "AI/LLM/resources/LlaMA.png",
+    "AI/LLM/resources/RoPE.png",
+    "AI/LLM/resources/LlaMA RoPE.png",
+    "AI/LLM/resources/RoPE ndim.png",
+    "AI/LLM/resources/Norm.png",
+    "AI/LLM/resources/QKV1.png",
+    "AI/LLM/resources/QKV2.png",
+    "AI/LLM/resources/QKV3.png",
+    "AI/LLM/resources/QKV4.png",
+    "AI/LLM/resources/MLA.jpg",
+    "AI/LLM/resources/MQAGQAMHAMLA.png",
+    "AI/LLM/resources/FNN.png",
+    "AI/LLM/resources/MoE.png",
+    "AI/LLM/resources/Logits.png",
+    "AI/LLM/resources/BlockedAttention.png",
+    "AI/LLM/resources/Block.png",
+    "AI/LLM/resources/SelfAttention IO.png",
+    "AI/LLM/resources/Flashattention tiling.png",
+    "AI/LLM/resources/flashattention_v1.png",
+    "AI/LLM/resources/flash_attn_v1_1pass.png",
+    "AI/LLM/resources/sparse attention.png",
+    "AI/LLM/resources/sliding windows.png",
+    "AI/LLM/resources/attention sinks.png",
+    "AI/LLM/resources/activations&weights.png",
+    "AI/LLM/resources/fp32&fp16.png",
+    "AI/LLM/resources/Quantization.png",
+    "AI/LLM/resources/fp32-fp16.png",
+    "AI/LLM/resources/fp32-bf16.png",
+    "AI/LLM/resources/fp32-int8.png",
+    "AI/LLM/resources/AWQ.png",
+    "AI/LLM/resources/SmoothQuant.png",
+    "AI/LLM/resources/GPTQ.png",
+    "AI/LLM/resources/Alpaca.png",
+    "AI/LLM/resources/TP on MLP.png",
+    "AI/LLM/resources/all-reduce vs broadcast.png",
+    "AI/LLM/resources/Default Pipeline Parallelism.png",
+    "AI/LLM/resources/1F1B.png",
+    "AI/LLM/resources/Megatron PP.png",
+    "AI/LLM/resources/TP+SP.png",
+    "AI/LLM/resources/all-gather vs reduce-scatter.png"
+  ]
+}

@@ -1,0 +1,105 @@
+---
+const {id,width:w,height:h}=Astro.props;
+let seed=id*789;
+const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+const many=(n:number)=>Array.from({length:n},(_,i)=>i);
+const [sky,light,rock,water,ink]=[
+ ['#3c849b','#ffe7ce','#6287a0','#6e9185','#283448'],
+ ['#61959c','#f2dcb7','#226478','#559096','#113b47'],
+ ['#266fa2','#f2e4ce','#435b83','#63769a','#1d304b'],
+ ['#70aeb9','#ffe6ac','#557a82','#4e8283','#153e44'],
+ ['#c2533d','#ffcf85','#994034','#cf7548','#452736'],
+ ['#060e29','#4d83a1','#213659','#203a57','#0c162a']
+][id-3];
+const night=id===8;
+const mountain=[220,559,437,834,224,1680][id-3];
+const level=h*.7;
+const ridge=(n:number)=>many(121).map(i=>[i*w/120,level-98+n*37+Math.sin(i*.12+n)*31+Math.sin(i*.24)*16+rand()*12].join(',')).join(' ');
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${w} ${h}`}>
+ <defs>
+   <linearGradient id="s" x2="0" y2="1"><stop stop-color={sky}/><stop offset="1" stop-color={light}/></linearGradient>
+   <linearGradient id="l" x2="0" y2="1"><stop stop-color={water}/><stop offset="1" stop-color={ink}/></linearGradient>
+   <radialGradient id="dust"><stop stop-color="#ffe4da" stop-opacity=".33"/><stop offset="1" stop-color="#89a8ee" stop-opacity="0"/></radialGradient>
+   <g id="bird"><path d="M-48-16Q-14-14 0 0Q14-14 44-22Q15-17 1 8L-6 7Q-19-7-48-16" fill={ink}/></g>
+ </defs>
+ <rect width={w} height={level} fill="url(#s)"/>
+ {night ? <>
+  <ellipse cx="720" cy="250" rx="235" ry="900" transform="rotate(50 720 250)" fill="url(#dust)"/>
+  {many(520).map(i=><circle cx={i<230?rand()*w:1080-i%160*5+rand()*240} cy={i<230?rand()*610:i%160*4+rand()*125-110} r={rand()*1.9+.35} fill="#ffefd7" opacity={.35+rand()*.65}/>)}
+  <path d="M1900 48l-240 113 201-100" fill="#e3ecec"/>
+ </>:<>
+  {id!==5 && <circle cx={id===7?798:w*.29} cy={h*.29} r={id===7?175:98} fill={id===3?'#f8efcf':'#ffedb0'}/>}
+  {many(21).map(()=><ellipse cx={rand()*w} cy={h*(.1+rand()*.42)} rx={rand()*230+50} ry={rand()*7+2} fill="#fff6e6" opacity=".55"/>)}
+ </>}
+ {id!==7 && <g transform={`translate(${mountain} ${level-370})`}>
+   <path fill={rock} d="M-900 345Q-229 222-58 0L-23 3 0-2 56 0Q260 233 900 345Z"/>
+   <path fill={night?'#97afce':'#fff5e6'} d="M-58 0L-23 3 0-2 56 0Q124 79 233 139L100 80 159 151 56 67 103 181 24 57 13 87 1 53-39 157-36 70-146 164-69 74-186 147-118 83-254 161Q-123 93-58 0"/>
+   {many(25).map(i=><path d={`M${(i-12)*7} ${rand()*29+40}l${(i-12)*25} 215 -30 -5Z`} fill={i>12?ink:light} opacity=".12"/>)}
+ </g>}
+ {[rock,water,ink].map((c,n)=><polygon points={`0,${level} ${ridge(n)} ${w},${level}`} fill={c}/>)}
+ <rect y={level} width={w} height={h-level} fill="url(#l)"/>
+ {many(125).map(()=><rect x={rand()*w} y={level+rand()*h*.3} width={rand()*99+5} height="2" fill={light} opacity={rand()*.5}/>)}
+ {night && <>
+   {many(128).map(()=>{const x=rand()*w;return <g fill="#ffcb83">
+     <circle cx={x} cy={level-rand()*20} r={rand()*3}/>
+     <rect x={x} y={level+rand()*38} width="2" height={rand()*65} opacity=".35"/>
+   </g>})}
+   <path d="M0 700Q360 720 710 900H0ZM2400 666Q2090 727 1830 900H2400Z" fill={ink}/>
+ </>}
+ {id===3 && <>
+   <path d="M571 95v290" stroke={ink} stroke-width="9"/>
+   {many(10).map(i=><ellipse cx="571" cy={164+i*15} rx={10+i*2} ry="6" fill={ink}/>)}
+   {many(5).map(i=><g transform={`translate(571 ${312+i*117}) scale(${1+i*.11})`}>
+     <rect x="-95" width="190" height="160" fill="#ae3525"/>
+     {many(5).map(k=><rect x={k*35-82} y="59" width="21" height="45" fill={ink}/>)}
+     <path d="M-174 61Q-60 47 0-36Q60 47 174 61L134 83H-134Z" fill={ink}/>
+     <path d="M-155 74H155L132 88H-132Z" fill="#e65a36"/>
+     <path d="M-114 99H114M-114 111H114" stroke="#f17447" stroke-width="6"/>
+   </g>)}
+   <path d="M-50 1210Q80 849 418 696L268 792 454 762 203 859 0 1240" fill={ink}/>
+   {many(285).map(i=><circle cx={rand()*880} cy={i<165?1120+rand()*200-115:963+rand()*214-i*.58} r={rand()*31+5} fill={['#db8682','#ffd0bf','#fff1da','#edaca1'][i%4]}/>)}
+ </>}
+ {id===4 && <>
+   <g transform="translate(351 626)" fill="#b8341c">
+    <path d="M-138 0h42l-18 355h-46ZM96 0h42l22 355h-46Z"/>
+    <path d="M-218 63H218V84H-218ZM-249-28Q0 3 249-28L220 3Q0 29-220 3Z"/>
+    <path d="M-264-46Q0-12 264-46L250-21Q0 14-250-21Z M-157 293h45v65h-49ZM112 293h45l4 65h-46Z" fill={ink}/>
+    <rect x="-22" y="9" width="44" height="69" fill={ink} stroke="#e6b565" stroke-width="4"/>
+   </g>
+   {many(32).map(i=><rect x={(i%2?214:474)+rand()*35-34} y={992+i*6} width={rand()*66} height="4" fill="#ca5734" opacity=".7"/>)}
+ </>}
+ {id===5 && <>
+   <path d="M0 771H800V1200H0Z" fill="#d4b299"/>
+   <path d="M425 780L740 1200H89L394 780Z" fill="#687481"/>
+   {[0,1].map(i=><g transform={i?'translate(800 0) scale(-1 1)':'translate(0 0)'}>
+   {many(7).reverse().map(j=><g transform={`translate(${398-j*40} ${790+j*24}) scale(${.27+j*.25})`}>
+     <path d="M-190-226H-60L0-180V0H-190" fill={['#efcb98','#b55537','#ebddc1'][j%3]}/>
+     <path d="M-205-228L-56-237 13-176H-197Z" fill={ink}/>
+     <path d="M-170-144H-22V-67H-170Z" fill="#40505e"/>
+     <path d="M-125-144V-67M-75-144V-67" stroke="#ebcb99" stroke-width="7"/>
+   </g>)}
+   <path d="M159 204V1013M63 262H243M73 310H233" stroke={ink} stroke-width="14"/>
+   {many(5).map(j=><path d={`M${76+j*32} 260Q340 ${478+j*38} 800 ${55+j*34}M${76+j*32} 260L359 758`} fill="none" stroke={ink} stroke-width="3"/>)}
+   <path d="M300 1200L404 805" stroke="#faebc8" stroke-width="6"/>
+   </g>)}
+ </>}
+ {id===6 && <>
+   <path d="M0 710H1200V900H0Z" fill={ink}/>
+   <path d="M0 490H1200M0 505H1200M124 392V711M901 392V711" stroke={ink} stroke-width="7"/>
+   {[0,1,2].map(i=><g transform={`translate(${i*460-290} 529)`}>
+     <rect width="451" height="173" rx="21" fill="#d55227"/>
+     <path d="M0 17H451V122H0Z" fill="#f4deae"/>
+     {many(7).map(j=><rect x={j*62+12} y="33" width="53" height="68" rx="5" fill="#294356"/>)}
+     <path d="M0 139H451" stroke="#ffe4b7" stroke-width="6"/>
+   </g>)}
+   {many(95).map(()=><circle cx={rand()*1200} cy={805+rand()*115} r={rand()*16} fill="#f9c64e"/>)}
+ </>}
+ {id===7 && <>
+   {many(7).map(i=><use href="#bird" transform={`translate(${165+i*122} ${172+Math.sin(i*1.3)*73+i*22}) scale(${.55+i*.11})`}/>)}
+   {many(110).map(()=>{const x=rand()*1200,y=rand()*327+513;return <g stroke={ink} fill={ink}>
+     <path d={`M${x} 905Q${x+20} 780 ${x+60} ${y}`} stroke-width="4" fill="none"/>
+     <ellipse cx={x+60} cy={y} rx="7" ry="36" transform={`rotate(18 ${x+60} ${y})`}/>
+   </g>})}
+ </>}
+</svg>

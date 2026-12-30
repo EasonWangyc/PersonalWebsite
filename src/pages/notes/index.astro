@@ -1,0 +1,62 @@
+---
+import Shell from '../../components/notes/Shell.astro';
+import Search from '../../components/notes/Search.astro';
+import {library} from '../../notes/library';
+import {categories} from '../../notes/catalog';
+const {docs,skipped}=await library();
+const notes=docs.filter(d=>!d.article);
+import '../../styles/notebooks.css';
+const num=(n:number)=>String(n).padStart(2,'0');
+---
+<Shell title="Notes">
+<main class="desk">
+  <div class="intro"><h1>Notes <span>学习笔记</span></h1><Search/></div>
+  <div class="volumes">
+    {categories.map(([group,label],i)=>
+      <button class="notebook" data-group={group} aria-haspopup="dialog" aria-label={'翻开'+label+'笔记本'}>
+        <span class="case">
+          <small>VOL. {num(i+1)}</small>
+          <strong>{group}</strong>
+          <span>{label}</span>
+          <svg viewBox="0 0 150 128" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            {Array.from({length:12},(_,j)=>i===0?
+              <path d={`M${54-j*3.7} 25l-23 39 23 39M${96+j*3.7} 25l23 39-23 39`}/>:
+              i===1?<rect x={21+j*4} y={10+j*4} width={108-j*8} height={108-j*8} transform={`rotate(${j*5} 75 64)`}/>:
+              i===2?<path d={`M10 ${29+j*7}L74 ${5+j*7}l65 24-65 24Z`}/>:
+              <ellipse cx="75" cy="64" rx="61" ry="22" transform={`rotate(${j*15} 75 64)`}/>)}
+            {i===0&&<path d="M87 12 60 116" stroke-width="5"/>}
+          </svg>
+          <em>{num(notes.filter(d=>d.group===group).length)}　篇笔记</em>
+          <i></i>
+        </span>
+      </button>)}
+  </div>
+  <section class="records">
+    <div class="recent">最近更新 <small>RECENT</small><a href="#all" id="all">全部索引　↗</a></div>
+    {docs.slice(0,5).map(d=><a class="entry" href={d.url}>
+      <span>{d.topic}</span><strong>{d.title}</strong><time>{d.date.replaceAll('-','.')}</time><i>↗</i>
+    </a>)}
+  </section>
+  {skipped.length>0&&<p>有 {skipped.length} 篇内容缺失或已变化，复核前暂不显示。</p>}
+  <footer>© Eason’s Archive <span>{import.meta.env.DEV?'LearningNotes · 本地阅读':'Notes'}</span></footer>
+</main>
+<dialog id="notepad" aria-label="笔记本目录">
+  <button class="putback">合上笔记本　×</button>
+  <div class="sheets">
+    <div class="flyleaf">
+      <small>EASON’S ARCHIVE</small><strong></strong><span></span>
+      <svg viewBox="0 0 140 24" width="110" aria-hidden="true"><path d="M0 12h53m34 0h53M70 4l7 8-7 8-7-8Z" stroke="currentColor" fill="none"/></svg>
+    </div>
+    <div class="contents">
+      <div class="tabs"><button data-kind="notes">学习笔记 <sup></sup></button><button data-kind="articles">技术文章 <sup></sup></button></div>
+      <div id="rows" class="rows">{docs.map(d=><a data-kind={d.article?'articles':'notes'} data-group={d.group} href={d.url}>
+        <small></small><span>{d.title}</span><i>↗</i>
+      </a>)}</div>
+      <p id="empty" hidden></p>
+      <div class="pagination"><button aria-label="上一页">←</button><span aria-live="polite"></span><button aria-label="下一页">→</button></div>
+    </div>
+    <div class="lid" aria-hidden="true"></div>
+  </div>
+</dialog>
+<script>import '../../notes/notebook';</script>
+</Shell>

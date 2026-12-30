@@ -1,0 +1,30 @@
+---
+import {labels,paginate} from '../../content/layout';
+import type {PhotoBook} from '../../content/photos';
+interface Props {book:PhotoBook; sample?:boolean}
+const {book,sample}=Astro.props;
+const pages=paginate(book.photos);
+const num=(i:number)=>String(i+1).padStart(2,'0');
+---
+{pages.map(({mode,images,wide},index)=>{
+  const closing=mode==='square';
+  const first=images[0];
+  const caption=sample ? (closing?'月出松间':'湖上初晴') : book.title;
+  return <div class:list={['leaf',mode!=='spread'&&mode,{wide,prose:!images.length,stack:images.length===2}]} data-mode={labels[mode]}>
+    {!images.length ? <>
+      <small>{sample?(closing?'06　 /　 NIGHT':'01　 /　 DAWN'):'JOURNEY'}</small>
+      <h2>{caption}</h2>
+      {sample && <i>{closing?'After Dusk':'First Light'}</i>}
+      <p>{sample?(closing?<>最后一点橘色沉进湖里。<br/>等眼睛习惯了黑暗，山又出现了。</>:<>风停了，湖面还留着一道白线。<br/>小船正从山的倒影里驶出来。</>):book.photos[closing?pages[index-1].images[0]:pages[index+1].images[0]].alt}</p>
+      <b>{closing?'终':sample?'富士':num(index)}</b>
+    </> : <>
+      {images.map(i=>{
+        const photo=book.photos[i];
+        return <button class="print" data-art={i} aria-label={'放大查看'+photo.alt}>
+          <img src={photo.read} data-large={photo.large} width={photo.width} height={photo.height} alt={photo.alt} draggable="false"/>
+        </button>
+      })}
+      {mode!=='spread' && <div class="folio"><span>{num(first)}{images.length===2?' – '+num(first+1):''}</span>{book.photos[first].caption}</div>}
+    </>}
+  </div>
+})}

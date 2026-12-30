@@ -12,7 +12,8 @@ header {height:96px}
 .brand,h1 {font:26px Georgia,"Times New Roman",serif;letter-spacing:-.04em;gap:12px}
 nav {gap:38px;color:var(--muted)}
 nav a,nav button:hover,.tools button:hover {color:var(--cream)}
-nav a::before {content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 9px 2px 0}
+nav a:not([aria-current]):not(:hover) {color:var(--muted)}
+nav a[aria-current]::before {content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 9px 2px 0}
 footer {height:58px;color:#888681}
 footer small {letter-spacing:.06em}
 main {flex:1;display:grid;place-items:center;padding:24px 0 0}
@@ -74,3 +75,5 @@ dialog button {margin:28px auto 0;color:#f69b77}
 }
 @media(max-width:370px){.list {grid-template-columns:1fr} h1 span {display:none}}
 @media(prefers-reduced-motion:reduce){.spine {transition:none}}
+.row.photo-row {width:max-content;margin:auto;aspect-ratio:auto;height:clamp(255px,44svh,460px)}
+.photo-row .spine {height:100%;aspect-ratio:1/5}

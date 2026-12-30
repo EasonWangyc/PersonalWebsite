@@ -1,0 +1,58 @@
+---
+import Shell from '../../components/notes/Shell.astro';
+import Search from '../../components/notes/Search.astro';
+import {categories} from '../../notes/catalog';
+import {library} from '../../notes/library';
+import {markdown} from '../../notes/markdown';
+import 'katex/dist/katex.min.css';
+import mermaidUrl from 'mermaid/dist/mermaid.min.js?url';
+export async function getStaticPaths(){
+  const {docs}=await library();
+  return docs.map(doc=>({params:{slug:doc.slug}}));
+}
+const {docs}=await library();
+const i=docs.findIndex(d=>d.slug===Astro.params.slug);
+if(i<0)return Astro.redirect('/notes/');
+const doc=docs[i];
+const {toc,html}=await markdown(doc);
+const depth=Math.min(...toc.map(h=>h.depth));
+---
+<Shell title={doc.title} reading>
+<div id="progress"></div>
+<div class="bar">
+  <button data-panel="tree">目录</button>
+  <a href={'/notes/#'+doc.group+'/'+(doc.article?'articles':'notes')+'/'+(1+Math.floor(docs.filter(d=>d.group===doc.group&&d.article===doc.article).indexOf(doc)/7))}>← Notes</a>
+  <Search/>
+  <button id="focus" aria-pressed="false">专注阅读</button>
+  <button data-panel="outline">大纲</button>
+</div>
+<main class="reader" id="top">
+  <aside id="tree">
+    <a href="/notes/">全部笔记</a>
+    {categories.map(([group,label])=>{
+      const items=docs.filter(d=>d.group===group&&!d.article);
+      return items.length>0&&<details open={doc.group===group} data-name={group}>
+        <summary>{label}</summary>
+        {items.map(d=><a href={d.url} aria-current={d.slug===doc.slug?'page':undefined}>{d.title}</a>)}
+      </details>
+    })}
+    {docs.some(d=>d.article)&&<details open><summary>技术文章</summary>{docs.filter(d=>d.article).map(d=><a href={d.url}>{d.title}</a>)}</details>}
+  </aside>
+  <article>
+    <small>{doc.group}　 /　 {doc.topic}</small>
+    <h1>{doc.title}</h1>
+    <div class="meta">{doc.article?(doc.published?'技术文章':'技术文章 · 本地草稿'):doc.file.endsWith('.ipynb')?'Notebook · 静态阅读':'学习笔记'}　 ·　 {doc.date}</div>
+    <div class="markdown" data-flow={html.includes('class="flow"')?mermaidUrl:undefined} set:html={html}/>
+    <div class="turns">
+      <a href={docs[i-1]?.url??'/notes/'}>← {docs[i-1]?.title??'全部笔记'}</a>
+      <a href={docs[i+1]?.url??'/notes/'}>{docs[i+1]?.title??'全部笔记'} →</a>
+    </div>
+  </article>
+  <aside id="outline"><b>本页大纲</b>
+    {toc.map(h=><a href={'#'+h.id} style={`padding-left:${12+12*(h.depth-depth)}px`}>{h.title}</a>)}
+    <a href="#top">↑ 回到顶部</a>
+  </aside>
+</main>
+<dialog id="picture" aria-label="查看插图"><button data-close>关闭</button><img alt=""/></dialog>
+<script>import '../../notes/read';</script>
+</Shell>

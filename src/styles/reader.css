@@ -7,7 +7,7 @@ body:has(#reader[open]) {overflow:hidden}
 .readerTop {width:90%;font-size:13px}
 .readerTop span {letter-spacing:.14em;font:12px Georgia,serif}
 .readerTop button,#paging button {min-height:44px;padding:0 12px}
-.stage {position:relative;width:var(--page);aspect-ratio:4/5;isolation:isolate}
+.stage {position:relative;width:var(--page);aspect-ratio:3/4;isolation:isolate}
 .volume,.spread,.cover,.binding,.leaf,.turn,.face {position:absolute;inset:0}
 .volume {transform-style:preserve-3d;transform-origin:left center;z-index:3}
 .binding {width:20.235%;transform-origin:right center;transform:translateX(-100%) rotateY(-90deg);background:#f5e8ce;backface-visibility:hidden}
@@ -19,6 +19,10 @@ body:has(#reader[open]) {overflow:hidden}
 .coverTitle small {font:1.46cqw Georgia,serif;white-space:nowrap}
 .coverTitle strong {writing-mode:vertical-rl;font:normal 15cqw STSong,SimSun,serif}
 .coverTitle i,.prose i {font:italic 8cqw Georgia,serif}
+.photo-cover img {height:78%;width:94%;margin:auto}
+.photo-cover .coverTitle {inset:auto 0 0;width:100%;height:11%;padding:0 5%;flex-direction:row;justify-content:center}
+.photo-cover .coverTitle strong {font-size:4cqw;writing-mode:horizontal-tb;overflow-wrap:anywhere}
+.prose h2 {max-width:90%;overflow-wrap:anywhere}
 #openBook {border:1px solid #fff6;padding:14px 30px;border-radius:40px;letter-spacing:.08em}
 #reader .readerBar button:hover {background:#fff2}
 #paging {gap:15px}
@@ -44,9 +48,20 @@ body:has(#reader[open]) {overflow:hidden}
 .prose i {font-size:5cqw}
 .prose p {font:3.2cqw/2 STSong,SimSun,serif;margin:13cqw 0}
 .prose b {font:3cqw STSong,serif;color:#b73d24;border:1px solid;padding:1cqw;writing-mode:vertical-rl}
-.print {display:block;cursor:zoom-in}
-.mat img {width:82%;height:82%;margin:auto}
-.print.wide img {position:absolute;top:0;left:0;width:200%;max-width:none}
+.leaf:not(.prose) {display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3%}
+.print {display:block;cursor:zoom-in;width:86%;height:86%;min-height:0}
+.stack .print {height:41.5%}
+.leaf .folio {position:absolute;bottom:2.6%;width:86%;display:flex;align-items:baseline;gap:3cqw;color:#465061;font:2.6cqw Georgia,STSong,SimSun,serif;letter-spacing:.07em;pointer-events:none}
+.folio span {font:italic 2.8cqw Georgia,serif;color:#974529}
+.square .folio,.landscape .folio {bottom:7%}
+.square .print,.landscape .print {height:76%}
+.wide .print {position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.wide img {position:absolute;top:0;left:0;width:200%;max-width:none}
+.panorama {background:#101e32}
+.panorama .folio {color:#e6d6bb;bottom:9%}
+.panorama .folio span {color:#e6d6bb}
+.panorama:not(.leftPage) .folio {display:none}
+.prose p {max-width:80%;overflow-wrap:anywhere;text-align:center}
 .spread.folding {background:none;box-shadow:none}
 .wide:not(.leftPage) img {transform:translateX(-50%)}
 .turn {z-index:4;transform-style:preserve-3d;transform-origin:left center;pointer-events:none}
@@ -56,18 +71,19 @@ body:has(#reader[open]) {overflow:hidden}
 #zoom {background:#101010fa;overflow:auto}
 #zoom[open] {display:flex}
 #zoom button {position:fixed;right:3vw;top:3vh;z-index:2;background:#151515d9;width:44px;height:44px;border-radius:50%;font-size:24px}
-#zoom div {margin:auto;flex:none;width:min(98vw,78dvh);cursor:zoom-in}
-#zoom div:has(.panorama) {width:min(98vw,156dvh)}
+#zoom div {margin:auto;flex:none;width:min(98vw,var(--fit));cursor:zoom-in}
 #zoom div.large {width:180vw;cursor:zoom-out}
 #zoom img {display:block;width:100%;height:auto}
 #reader :focus-visible {outline-offset:-4px}
 @media(max-aspect-ratio: 1/1){
  #reader[open] {--page:min(87vw,54dvh)}
  .spread,.spread>.leaf {width:100%;left:0}
- .print.wide img {width:100%;transform:none}
+ .wide img {width:100%;transform:none}
+ .leaf:not(.stack):not(.wide) .print {width:94%}
+ .leaf .folio {font-size:3cqw}
  .leaf::before {display:none}
 }
 @media(max-height:500px){
- #reader[open] {--page:min(40vw,57dvh)}
+ #reader[open] {--page:min(40vw,51dvh)}
  #openBook {padding:9px 21px}
 }

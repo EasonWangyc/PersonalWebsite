@@ -9,7 +9,7 @@ const openBook=get('#openBook');
 const paging=get('#paging');
 const closeBook=get('#closeBook');
 const [prev,next]=paging.querySelectorAll('button');
-const templates=get<HTMLTemplateElement>('#leaves').content.children;
+let templates=get<HTMLTemplateElement>('#leaves').content.children;
 const portrait=matchMedia('(max-aspect-ratio: 1/1)');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let source:HTMLButtonElement;
@@ -21,13 +21,13 @@ let busy=false;
 let pending:'back'|'return'|null=null;
 
 // Each index is a printed page. The panorama occupies two facing pages.
-const layout=[0,1,2,2,3,4];
-const stops=()=>portrait.matches?[0,1,2,4,5]:[0,2,4];
+let layout:number[]=[];
+const stops=()=>layout.map((_,i)=>i).filter(i=>portrait.matches?layout[i]!==layout[i-1]:i%2===0);
 const position=()=>stops().indexOf(page);
 function leaf(i:number){
   const node=templates[layout[i]].cloneNode(true) as HTMLElement;
   node.classList.toggle('leftPage',i%2===0);
-  if(node.dataset.art!==undefined) node.onclick=()=>enlarge(node);
+  node.querySelectorAll<HTMLElement>('[data-art]').forEach(button=>button.onclick=()=>enlarge(button));
   return node;
 }
 function render(){
@@ -37,13 +37,15 @@ function render(){
   if(!portrait.matches) spread.append(leaf(page+1));
   prev.disabled=page===0;
   next.disabled=position()===stops().length-1;
-  get('#paging span').textContent=(page+1)+(!portrait.matches||page===2?'–'+(page+2):'')+' / 6';
+  const pair=!portrait.matches||layout[page]===layout[page+1];
+  if(!source.dataset.photo) get('.readerTop span').textContent='FUJI　 /　'+(spread.firstElementChild as HTMLElement).dataset.mode;
+  get('#paging span').textContent=(page+1)+(pair?'–'+(page+2):'')+' / '+layout.length;
 }
 portrait.onchange=()=>{
   if(busy) return;
   // Preserve the illustrated page when the zoom layer hides a layout change.
   if(zoom.open && zoomedPage!==null)
-    page=portrait.matches && zoomedPage===3 ? 2 : zoomedPage;
+    page=layout.indexOf(layout[zoomedPage]);
   render();
 };
 async function run(action:()=>Promise<void>){
@@ -76,7 +78,25 @@ export function pullBook(book:HTMLButtonElement){
   if(reader.open||busy) return;
   source=book;
   const image=get<HTMLImageElement>('.cover img');
-  if(!image.src) image.src=image.dataset.src!;
+  const slug=book.dataset.photo;
+  const template=get<HTMLTemplateElement>(slug?'#book-'+slug:'#leaves');
+  templates=template.content.children;
+  layout=Array.from(templates).flatMap((el,i)=>el.classList.contains('wide')?[i,i]:[i]);
+  if(slug){
+    const title=template.dataset.title!;
+    const first=template.content.querySelector('img')!;
+    image.src=first.src;
+    image.alt=first.alt;
+    image.width=first.width;
+    image.height=first.height;
+    cover.classList.add('photo-cover');
+    get('.coverTitle small').textContent='VOL. '+template.dataset.volume;
+    get('.coverTitle strong').textContent=title;
+    get('.coverTitle i').textContent='';
+    get('.readerTop span').textContent=title+'　/　摄影预览';
+    reader.setAttribute('aria-label',title+'画册');
+    cover.setAttribute('aria-label','翻开'+title+'画册');
+  }else if(!image.src) image.src=image.dataset.src!;
   page=0;
   get('.binding').replaceChildren(book.querySelector('svg')!.cloneNode(true));
   reader.showModal();
@@ -153,6 +173,7 @@ function turn(delta:number){
 async function shut(){
   if(!reading) return;
   reading=false;
+  if(!source.dataset.photo) get('.readerTop span').textContent='FUJI　 /　插画样书';
   const left=spread.firstElementChild as HTMLElement;
   if(!portrait.matches) left.style.visibility='hidden';
   await flip(cover.cloneNode(true) as HTMLElement,leaf(page),true,true);
@@ -178,11 +199,16 @@ function back(all=false){
 function enlarge(node:HTMLElement){
   if(zoom.open) return;
   if(busy) return;
-  zoomedPage=page+Math.max(0,Array.from(spread.children).indexOf(node));
+  zoomedPage=page+Math.max(0,Array.from(spread.children).indexOf(node.closest('.leaf')!));
   zoomedArt=node.dataset.art??null;
   const art=node.querySelector('img')!.cloneNode(true) as HTMLImageElement;
-  art.classList.toggle('panorama',node.classList.contains('wide'));
+  if(art.dataset.large){
+    const fallback=art.src;
+    art.onerror=()=>{art.onerror=null;art.src=fallback};
+    art.src=art.dataset.large;
+  }
   const frame=get('#zoom div');
+  frame.style.setProperty('--fit',96*Number(art.getAttribute('width'))/Number(art.getAttribute('height'))+'dvh');
   frame.className='';
   frame.replaceChildren(art);
   zoom.showModal();
