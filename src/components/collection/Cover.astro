@@ -1,0 +1,61 @@
+---
+const {record:r,number,artwork}=Astro.props;
+const lp=r.type==='专辑';
+const lines=(n:number)=>Array.from({length:n},(_,i)=>i);
+---
+<span class:list={['jacket',{lp}]} style={{'--paper':r.paper,'--ink':r.ink}}>
+  {lp&&<span class="disc"></span>}
+  <svg class="print" viewBox={lp?'0 0 240 240':'0 0 240 350'} preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="currentColor">
+    {['orbit','stars'].includes(r.id)&&lines(190).map(i=>
+      <circle cx={(i*137.2)%240} cy={(i*i*17.7)%350} r={i%6===0?1:.45} opacity={.3+i%7*.1}/>)}
+    {r.id==='bloom'&&<>
+      <rect x="12" y="12" width="216" height="326" stroke="currentColor" fill="none"/>
+      {lines(28).map(i=><ellipse cx="118" cy="243" rx="146" ry="43" fill="none" stroke="#e97a37" transform={`rotate(${i*6} 118 243)`}/>)}
+      <circle cx="118" cy="243" r="40" fill="#700f12"/>
+      <path d="M0 326Q107 302 143 203T240 98" stroke="#381b18" stroke-width="5" fill="none"/>
+      {[[61,302],[122,235],[168,152],[195,125]].map(([x,y])=>
+        <g transform={`translate(${x} ${y})`}>{lines(5).map(i=><ellipse cy="-12" rx="9" ry="13" transform={`rotate(${i*72})`}/>)}<circle r="6" fill="#db512a"/></g>)}
+    </>}
+    {r.id==='orbit'&&<g transform="translate(120 174) rotate(-19)">
+      {lines(28).map(i=><circle r={63+i*1.6} stroke="currentColor" fill="none" opacity={1-i/28} stroke-width={i<7?2:.45}/>)}
+      <circle r="63" fill="#080e13"/>
+      {lines(14).map(i=><ellipse rx="172" ry={i*1.15} stroke="#ffe7c1" fill="none" opacity={1-i/16}/>)}
+    </g>}
+    {r.id==='rail'&&<>
+      <circle cx="144" cy="163" r="64" fill="#d75837"/>
+      <path d="M0 227L0 170Q54 216 96 196T240 158V350H0" fill="#66958c"/>
+      <path d="M0 180Q60 178 114 226L240 187V350H0" fill="#24575d"/>
+      {lines(57).map(i=><rect x={i*79%240} y={242+i*i*3%107} width={12+i%33} height="1" fill="#fbe2aa" opacity=".6"/>)}
+      <path d="M0 230H240" stroke="#111c20" stroke-width="6"/>
+      {lines(4).map(i=><g transform={`translate(${i*59-31} 207)`}><rect width="57" height="20" rx="3" fill="#962c1c"/><rect y="3" width="57" height="11" fill="#fce3b1"/>{lines(5).map(j=><rect x={4+j*11} y="5" width="6" height="7" fill="#2e3935"/>)}</g>)}
+    </>}
+    {r.id==='pines'&&<>
+      <circle cx="65" cy="138" r="32" fill="#f7e1ae"/>
+      <path d="M0 217L97 119L130 156L174 102L240 182V350H0" fill="#567d70"/>
+      {['#356157','#153d38','#0e2525'].map((color,k)=>lines(24).map(i=>
+        <path d="M-28 170L0 0L28 170Z" fill={color} transform={`translate(${i*12} ${150+k*48+i*i*7%57})`}/>))}
+      <path d="M0 312H240" stroke="#da6d42" stroke-width="3"/>
+    </>}
+    {r.id==='stars'&&<>
+      {lines(26).map(i=><rect x={i*10} y={236+i*i*5%49} height="120" width="11" fill="#171837"/>)}
+      {lines(90).map(i=><rect x={i*83%238} y={282+i*i*5%66} width="3" height="2"/>)}
+      <path d="M-5 230 Q100 185 250 224" fill="none" stroke="#11132c" stroke-width="20"/>
+      <path d="M172 205V103H149" stroke="#11132c" stroke-width="4" fill="none"/>
+      <circle cx="149" cy="107" r="9"/><path d="M141 109L65 200H172L157 109" opacity=".22"/>
+    </>}
+    {lp&&<g transform="translate(120 166) scale(.81)">
+      {lines(30).map(i=>r.id==='ye'?
+        <rect x="-73" y="-73" width="146" height="146" stroke="currentColor" fill="none" transform={`rotate(${i*3}) scale(${1-i*.027})`}/>:
+        <ellipse rx={r.id==='blue'?100:83} ry={r.id==='async'?8:36} fill="none" stroke="currentColor"
+          transform={r.id==='blue'?`translate(0 ${i*3-42}) rotate(-18)`:`rotate(${i*6})`}/>)}
+    </g>}
+    <text x="22" y="32" font-family="monospace" font-size="9" letter-spacing="1.5">EA / {lp?'LP':'FILM'} — {number}</text>
+    <text x="218" y="32" text-anchor="end" font-family="monospace" font-size="10">{r.year}</text>
+    <g transform={r.id==='orbit'?'translate(0 236)':lp?'translate(0 -14)':undefined}>
+      <text x="20" y="78" font-family="Georgia,SimSun,serif" font-weight="bold" font-size={lp?(r.title.length>15?15:26):34} letter-spacing={lp?0:3}>{r.title}</text>
+      <text x="22" y="99" font-size="11" letter-spacing="1">{lp?r.creator:r.original}</text>
+    </g>
+    <image href="/grain.svg" width="100%" height="100%" opacity=".28" preserveAspectRatio="none" style="mix-blend-mode:overlay"/>
+  </svg>
+  {artwork?.startsWith('https://')&&<img class="artwork" src={artwork} alt="" referrerpolicy="no-referrer" decoding="async" width="600" height={lp?600:900}/>}
+</span>

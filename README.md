@@ -2,7 +2,7 @@
 
 把去过的城市装订成书，把学过的技术整理成可检索的笔记，把喜欢的电影和音乐留在自己的收藏室里。
 
-**当前阶段：Journey 样书与 Notes 本地预览。** 首页暂用 Eason’s Archive 展示 16 册示例装帧。点击第 07 册「富士」或「试读」抽书，点封面翻开。左右滑动、鼠标横拖、按钮和方向键均可翻页。点图查看整幅，再点可切换缩放。Esc 逐层返回，也可点「放回书架」。其余 15 册仅展示装帧。示例城市与原创插画不代表真实旅行记录。Notes 可在本地翻阅四本分类笔记，Collection 暂未开放。开发约定见 [AGENTS.md](AGENTS.md)。
+**当前阶段：Journey 样书、Notes 本地预览与 Collection 示例。** 首页暂用 Eason’s Archive 展示 16 册示例装帧。点击第 07 册「富士」或「试读」抽书，点封面翻开。左右滑动、鼠标横拖、按钮和方向键均可翻页。点图查看整幅，再点可切换缩放。Esc 逐层返回，也可点「放回书架」。其余 15 册仅展示装帧。示例城市与原创插画不代表真实旅行记录。Notes 可在本地翻阅四本分类笔记，Collection 提供影视海报墙和黑胶唱片架。开发约定见 [AGENTS.md](AGENTS.md)。
 
 本地使用 Node.js 22.16 和 npm。首次运行 `npm ci`，之后用 `npm run dev` 启动开发预览。`npm run check` 生成 Astro 类型并检查 TypeScript 文件，`npm run build` 构建静态页面，`npm run preview` 预览构建结果。为兼容该 Node 版本，暂将 Astro 间接依赖 unifont 固定为 0.7.4。
 
@@ -102,6 +102,10 @@ pages:
 - 技术文章使用同一阅读器。将 Markdown 放在 `src/content/articles/`，在[文章配置](src/notes/catalog.ts)的 `articles` 数组登记，例如 `{slug:'example',title:'示例标题',group:'AI',topic:'推理',file:'example.md',date:'2026-01-01',published:false}`。正文从二级标题开始，日期可省略。仅明确设置 `published:true` 的文章进入生产构建和索引。清单控制网页输出，Git 提交前仍需检查草稿文件。
 
 ## 五、Collection · 私人影音收藏室
+
+运行 `npm run dev` 后打开 [Collection](http://localhost:4321/collection/)。首版展示 5 条影视和 4 条专辑示例，本地从发行方和影视平台加载 2:3 竖版海报，从 Apple Music 加载方形专辑图，加载失败时回退到原创 SVG。选择作品查看详情，按 Esc 返回。状态、日期、评分和短评均为示例，不代表个人经历。
+
+[作品记录](src/data/collection/records.json) 和[平台链接](src/data/collection/platforms.json) 通过唯一的 `id` 关联。新增记录可指定纸色 `paper` 和印色 `ink`，默认使用文字封面。链接缺失时保留详情。`artwork` 指定封面地址，`source` 可记录独立的海报来源。确认公开展示授权后才为相应条目设置 `approved: true`，其余在生产构建中使用原创封面。现有链接指向美区 Apple TV 作品页或 Apple Music 专辑页，实际片源和播放权限取决于地区与账户。两个文件随网站构建，仅填写可公开信息。
 
 **影视**按电影、电视剧、动漫分区。海报墙可按在看、看完、收藏、年份筛选。详情展示原名、主创、观看日期、个人评分、喜欢的理由、短评和正版平台入口。缺少可用海报时使用自排文字封面。
 

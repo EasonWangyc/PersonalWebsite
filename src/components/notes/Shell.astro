@@ -1,4 +1,6 @@
 ---
+import Header from '../Header.astro';
+import ThemeHead from '../ThemeHead.astro';
 import '../../styles/notes.css';
 const {title,reading=false}=Astro.props;
 ---
@@ -8,18 +10,11 @@ const {title,reading=false}=Astro.props;
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>{title} · Eason’s Archive</title>
-  <script is:inline>try {const theme=localStorage.getItem('notes-theme');if(theme)document.documentElement.dataset.theme=theme}catch{}</script>
+  <ThemeHead/>
 </head>
 <body class:list={{reading}}>
-<header>
-  <a href="/" class="brand"><svg width="29" height="28" viewBox="0 0 30 28" fill="currentColor" aria-hidden="true"><path d="M1 6h5v19H1zm7-4h5v23H8zm7 3 5-2 8 20-5 2z"/></svg>Eason’s Archive</a>
-  <nav><a href="/">Journey</a><a href="/notes/" aria-current="page">Notes</a><button id="collection">Collection</button></nav>
-  <button id="theme" class="icon" aria-label="切换明暗主题" title="切换明暗主题">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path fill="currentColor" d="M12 4a8 8 0 0 1 0 16Z"/></svg>
-  </button>
-</header>
+<Header active="Notes"/>
 <slot/>
-<dialog id="soon"><form method="dialog">影音收藏筹备中 <button>关闭</button></form></dialog>
 <dialog id="finder" aria-label="搜索笔记">
   <div class="input"><input type="search" placeholder="搜索标题、章节、正文或代码" aria-label="搜索关键词"/><button data-close>关闭</button></div>
   <div id="hits" aria-live="polite"></div>

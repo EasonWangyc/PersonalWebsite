@@ -3,12 +3,6 @@ const get=<T extends HTMLElement=HTMLElement>(selector:string)=>document.querySe
 const finder=get<HTMLDialogElement>('#finder');
 const input=get<HTMLInputElement>('#finder input');
 const hits=get('#hits');
-const root=document.documentElement;
-get('#theme').onclick=()=>{
-  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
-  try{localStorage.setItem('notes-theme',root.dataset.theme)}catch{}
-};
-get('#collection').onclick=()=>get<HTMLDialogElement>('#soon').showModal();
 document.querySelectorAll<HTMLElement>('[data-close]').forEach(el=>el.onclick=()=>el.closest('dialog')?.close());
 
 type Result={title:string;topic:string;group:string;url:string;sections:{title:string;id:string;text:string}[]};
@@ -47,7 +41,7 @@ function search(){
   highlight(0);
 }
 async function open(){
-  if(finder.open||get<HTMLDialogElement>('#soon').open)return;
+  if(finder.open)return;
   finder.showModal();input.focus();input.select();
   hits.textContent='正在加载索引…';
   try{

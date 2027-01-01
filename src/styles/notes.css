@@ -99,6 +99,11 @@ pre .line::before{counter-increment:ln;content:counter(ln);display:inline-block;
  .desk{width:90%;margin:36px auto 0}
 }
 body[data-panel=outline] #outline,body[data-panel=tree] #tree{display:block;position:fixed;top:60px;right:0;width:min(82vw,330px);padding:16px 28px;background:var(--paper);z-index:6;box-shadow:0 15px 40px #0003}
+@media(min-width:621px) and (max-width:760px){
+ header{gap:16px}
+ nav{gap:19px}
+ .brand{font-size:22px}
+}
 @media(max-width:620px){
  header,.reading header{height:auto;flex-wrap:wrap;gap:20px;padding:20px 5vw}
  .brand{font-size:22px}

@@ -1,4 +1,6 @@
 ---
+import Header from '../components/Header.astro';
+import ThemeHead from '../components/ThemeHead.astro';
 import { albums, number, width, height } from '../content/albums';
 import Spine from '../components/journey/Spine.astro';
 import Reader from '../components/journey/Reader.astro';
@@ -12,17 +14,15 @@ const shelf=photos.length ? photos.map((a,i)=>({...a,paper:palette[i%palette.len
 const featured=photos.length?0:albums.findIndex(a=>a.slug==='fuji');
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Journey · Eason’s Archive</title>
+  <ThemeHead/>
 </head>
 <body>
-<header>
-  <a href="/" class="brand"><svg width="30" height="28" viewBox="0 0 30 28" fill="currentColor" aria-hidden="true"><path d="M1 6h5v19H1zm7-4h5v23H8zm7 3 5-2 8 20-5 2z"/></svg>Eason’s Archive</a>
-  <nav><a href="/" aria-current="page">Journey</a><a href="/notes/">Notes</a><button>Collection</button></nav>
-</header>
+<Header active="Journey"/>
 <main style={`--ratio:${width/height}`}>
   <section aria-label="旅途画册">
     <div class="bar">
@@ -59,7 +59,6 @@ const featured=photos.length?0:albums.findIndex(a=>a.slug==='fuji');
   </section>
 </main>
 <footer><small>© Eason’s Archive</small><small>{photos.length?'摄影预览 · 仅本地':'示例书架'}</small></footer>
-<dialog><p></p><button>返回书架</button></dialog>
 <Reader {photos}/>
 <script>
   import '../shelf';

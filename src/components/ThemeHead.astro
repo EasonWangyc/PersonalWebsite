@@ -1,0 +1,25 @@
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const initial = root.dataset.theme || 'dark';
+    const restore = () => {
+      try {
+        const saved = localStorage.getItem('notes-theme');
+        root.dataset.theme = saved === 'light' || saved === 'dark' ? saved : initial;
+      } catch {}
+    };
+    restore();
+    window.addEventListener('storage', event => {
+      if (event.key === 'notes-theme' || event.key === null) restore();
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) restore();
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('theme').onclick = () => {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('notes-theme', root.dataset.theme); } catch {}
+      };
+    });
+  })();
+</script>

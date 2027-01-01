@@ -1,0 +1,106 @@
+---
+import Header from '../components/Header.astro';
+import ThemeHead from '../components/ThemeHead.astro';
+import records from '../data/collection/records.json';
+import platforms from '../data/collection/platforms.json';
+import Cover from '../components/collection/Cover.astro';
+import '../styles/shelf.css';
+import '../styles/collection.css';
+const films=records.filter(r=>r.type!=='专辑');
+const albums=records.filter(r=>r.type==='专辑');
+const destinations:Record<string,{name:string,url:string,artwork?:string,source?:string,approved?:boolean}>=platforms;
+const years=[...new Set(films.map(r=>r.year))].sort((a,b)=>b-a);
+if(new Set(records.map(r=>r.id)).size!==records.length)throw Error('收藏编号重复');
+---
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Collection · Eason’s Archive</title>
+  <ThemeHead/>
+</head>
+<body>
+<Header active="Collection"/>
+<main class="archive">
+  <div class="heading"><h1>Collection <span>影音收藏室</span></h1><small>示例收藏</small></div>
+  {[films,albums].map((items,k)=>
+    <section aria-label={k?'音乐':'影视'}>
+      <div class="heading">
+        <h2>{k?'音乐':'影视'} <small>{k?'RECORDS':'CINEMA'} / <span aria-live="polite">{items.length}</span></small></h2>
+        {!k&&<form>
+          <select aria-label="影视类型" name="type"><option value="">全部影视</option>{['电影','电视剧','动漫'].map(v=><option>{v}</option>)}</select>
+          <select aria-label="观看状态" name="status"><option value="">全部状态</option>{['在看','看完','收藏'].map(v=><option>{v}</option>)}</select>
+          <select aria-label="发行年份" name="year"><option value="">全部年份</option>{years.map(y=><option>{y}</option>)}</select>
+        </form>}
+      </div>
+      <div class:list={['rack',{albums:k}]}>
+        {items.map((r,i)=>{
+          const dest=destinations[r.id];
+          const artwork=import.meta.env.DEV||dest?.approved?dest?.artwork:undefined;
+          return <div class="item" data-type={r.type} data-status={r.status} data-year={r.year}>
+            <button class="pick" aria-haspopup="dialog" aria-label={'查看'+r.title}>
+              <Cover record={r} number={String(i+1).padStart(2,'0')} {artwork}/>
+              <span class="caption">{r.title}<small>{k?r.creator:r.status}</small></span>
+            </button>
+            <div hidden>
+              <article>
+                <small>示例记录　/　{r.type}　{r.year}</small>
+                <h2>{r.title}</h2>
+                {r.original&&<em>{r.original}</em>}
+                <p>{r.creator}</p>
+                {r.status&&<p>{r.status}　{r.date}　{r.rating&&'★'.repeat(r.rating)}</p>}
+                <h3>{r.reason}</h3>
+                <p>{r.review}</p>
+                {dest?.url.startsWith('https://')&&<a href={dest.url} target="_blank" rel="noopener noreferrer">在 {dest.name} {dest.url.includes('/search?')?'搜索':'查看'} ↗</a>}
+                {artwork&&dest?.source?.startsWith('https://')&&<a href={dest.source} target="_blank" rel="noopener noreferrer">海报来源 ↗</a>}
+              </article>
+            </div>
+          </div>
+        })}
+      </div>
+      {k===0?<p class="empty" hidden={items.length>0}>没有符合条件的影视记录。<button type="reset" id="clear">清除筛选</button></p>:!items.length&&<p>还没有音乐记录。</p>}
+    </section>
+  )}
+</main>
+<footer><small>© Eason’s Archive</small><small>示例收藏</small></footer>
+<dialog aria-labelledby="work">
+  <button aria-label="关闭详情" autofocus>×</button>
+  <div class="detail"></div>
+</dialog>
+<script>
+  const form=document.querySelector('form')!;
+  const films=[...document.querySelectorAll<HTMLElement>('.rack:not(.albums) .item')];
+  function filter(){
+    const selected=[...new FormData(form)];
+    for(const film of films)film.hidden=selected.some(([key,value])=>value&&film.dataset[key]!==value);
+    const count=films.filter(f=>!f.hidden).length;
+    document.querySelector('h2 span')!.textContent=String(count);
+    document.querySelector<HTMLElement>('.empty')!.hidden=count!==0;
+  }
+  form.onchange=filter;
+  document.querySelector<HTMLButtonElement>('#clear')!.onclick=()=>{form.reset();filter();form.querySelector('select')!.focus()};
+  filter();
+  const dialog=document.querySelector('dialog')!;
+  const detail=dialog.querySelector('.detail')!;
+  function showArtwork(root:ParentNode){
+    for(const image of root.querySelectorAll<HTMLImageElement>('.artwork')){
+      const update=()=>image.classList.toggle('loaded',image.naturalWidth>0);
+      image.onload=image.onerror=update;
+      update();
+    }
+  }
+  showArtwork(document);
+  for(const pick of document.querySelectorAll<HTMLButtonElement>('.pick')){
+    pick.onclick=()=>{
+      detail.replaceChildren(pick.querySelector('.jacket')!.cloneNode(true),pick.parentElement!.querySelector('article')!.cloneNode(true));
+      detail.querySelector('h2')!.id='work';
+      showArtwork(detail);
+      dialog.showModal();
+      dialog.scrollTop=0;
+    };
+  }
+  dialog.querySelector('button')!.onclick=()=>dialog.close();
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+</script>
+</body></html>

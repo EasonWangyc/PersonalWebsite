@@ -1,0 +1,52 @@
+{
+  "bloom": {
+    "name": "Apple TV",
+    "url": "https://tv.apple.com/us/movie/in-the-mood-for-love/umc.cmc.85nrk9pyw9t3yvl95oo5440",
+    "artwork": "https://images.fandango.com/ImageRenderer/500/0/redesign/static/img/default_poster--dark-mode.png/0/images/masterrepository/Fandango/20832/in_the_mood_for_love.jpg",
+    "source": "https://www.fandango.com/in-the-mood-for-love-20832/movie-overview"
+  },
+  "orbit": {
+    "name": "Apple TV",
+    "url": "https://tv.apple.com/us/movie/interstellar/umc.cmc.1vrwat5k1ucm5k42q97ioqyq3",
+    "artwork": "https://images.fandango.com/ImageRenderer/500/0/redesign/static/img/default_poster--dark-mode.png/0/images/masterrepository/Fandango/163452/interstellar_poster2.jpg",
+    "source": "https://www.fandango.com/interstellar-2014-163452/movie-overview"
+  },
+  "rail": {
+    "name": "Apple TV",
+    "url": "https://tv.apple.com/us/movie/spirited-away/umc.cmc.20eiqqikjqp0aibugjcx9s41p",
+    "artwork": "https://i0.wp.com/gkids.com/wp-content/uploads/2024/05/GHIBLI_SPRTD_Poster_27x40_Web.jpg?fit=700%2C1024&ssl=1",
+    "source": "https://gkids.com/films/spirited-away/"
+  },
+  "pines": {
+    "name": "Apple TV",
+    "url": "https://tv.apple.com/us/show/twin-peaks/umc.cmc.1n2apxyl1chm6vcebyfefmqdk",
+    "artwork": "https://resizing.flixster.com/MujtmgcXm-5GFoFEKlH4SY2Q0Ms=/206x305/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p183906_b_v8_ab.jpg",
+    "source": "https://www.rottentomatoes.com/tv/twin_peaks"
+  },
+  "stars": {
+    "name": "Apple TV",
+    "url": "https://tv.apple.com/us/movie/la-la-land/umc.cmc.2ls5rdvvy1t038my1urkcjt94",
+    "artwork": "https://images.fandango.com/ImageRenderer/500/0/redesign/static/img/default_poster--dark-mode.png/0/images/masterrepository/Fandango/188460/LaLaLand_Poster_RGB_2000x3000-2.jpg",
+    "source": "https://www.fandango.com/la-la-land-188460/movie-overview"
+  },
+  "blue": {
+    "name": "Apple Music",
+    "url": "https://music.apple.com/us/album/kind-of-blue/268443092",
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/7f/9f/d6/mzi.vtnaewef.jpg/600x600bb.jpg"
+  },
+  "async": {
+    "name": "Apple Music",
+    "url": "https://music.apple.com/us/album/async/1507014129",
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/82/e0/7b/82e07b9a-1d98-bbf4-d1e2-fb94312bbea2/731383683060.jpg/600x600bb.jpg"
+  },
+  "ye": {
+    "name": "Apple Music",
+    "url": "https://music.apple.com/us/album/%E8%91%89%E6%83%A0%E7%BE%8E/1721464893",
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/8c/47/86/8c47862d-e254-8b49-30cf-d1f05ebba05b/23UM1IM56855.rgb.jpg/600x600bb.jpg"
+  },
+  "ram": {
+    "name": "Apple Music",
+    "url": "https://music.apple.com/us/album/random-access-memories/617154241",
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg"
+  }
+}

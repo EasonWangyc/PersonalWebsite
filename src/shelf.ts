@@ -7,7 +7,6 @@ const track = document.querySelector<HTMLElement>('.track')!;
 const list = document.querySelector<HTMLElement>('.list')!;
 const toggle = document.querySelector<HTMLButtonElement>('#toggle')!;
 const output = document.querySelector('output')!;
-const dialog = document.querySelector('dialog')!;
 let current = -1;
 function show(i:number) {
   output.hidden=i<0||i===sampleIndex;
@@ -76,8 +75,3 @@ document.addEventListener('keydown',e=>{
     group[current].focus({preventScroll:true});
   }
 });
-document.querySelector<HTMLButtonElement>('nav button')!.onclick=()=>{
-  dialog.querySelector('p')!.textContent='Collection · 影音收藏筹备中';
-  dialog.showModal();
-};
-dialog.querySelector('button')!.onclick=()=>dialog.close();
